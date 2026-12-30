@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>별마루 휴스테이 · 네이버 플레이스 후기 안내</title>
-<meta name="description" content="별마루 휴스테이 네이버 플레이스 후기 작성 안내 페이지입니다.">
+<title>별마루 휴스테이 · 네이버 플레이스 후기 도우미</title>
+<meta name="description" content="별마루 휴스테이 방문 손님을 위한 간편 후기 작성 도우미입니다.">
 <style>
   :root {
     --bg: #F6F4EF;
@@ -13,7 +13,6 @@
     --muted: #626A65;
     --border: #E5E0D6;
     --accent: #03C75A;
-    --accent-dark: #02A94C;
     --forest: #244033;
     --forest-bg: #EAF1EC;
     --chip-bg: #F2EFE8;
@@ -31,7 +30,6 @@
       --muted: #A4ACA7;
       --border: #2C312E;
       --accent: #03C75A;
-      --accent-dark: #02B050;
       --forest: #9CD0B2;
       --forest-bg: #1E2E26;
       --chip-bg: #262A28;
@@ -46,10 +44,10 @@
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
     line-height: 1.5;
-    padding: 0 0 calc(32px + env(safe-area-inset-bottom));
+    padding: 0 0 calc(36px + env(safe-area-inset-bottom));
   }
-  .wrap { max-width: 520px; margin: 0 auto; padding: 20px 16px 0; }
-  header { text-align: center; padding: 6px 4px 16px; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 18px 16px 0; }
+  header { text-align: center; padding: 4px 4px 16px; }
   .eyebrow {
     display: inline-block;
     font-size: 12.5px;
@@ -61,54 +59,46 @@
     margin-bottom: 10px;
   }
   h1 {
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 800;
     letter-spacing: -0.02em;
-    margin: 0 0 8px;
+    margin: 0 0 6px;
     line-height: 1.3;
   }
-  .lead {
-    margin: 0;
-    font-size: 14.5px;
-    color: var(--muted);
-    word-break: keep-all;
-  }
+  .lead { margin: 0; font-size: 14px; color: var(--muted); word-break: keep-all; }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 15px 15px 16px;
     margin-bottom: 12px;
   }
   .card-title {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 16px;
+    font-size: 15.5px;
     font-weight: 800;
-    margin: 0 0 10px;
+    margin: 0 0 11px;
   }
   .step-num {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
+    width: 23px;
+    height: 23px;
     border-radius: 50%;
     background: var(--forest);
     color: #fff;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
     flex-shrink: 0;
   }
   @media (prefers-color-scheme: dark) {
     .step-num { color: #121413; }
   }
-  .step-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-  .step-item { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; word-break: keep-all; }
-  .step-item strong { color: var(--text); }
-  .step-item .sub { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .opt-tag { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   .chip {
     appearance: none;
     border: 1px solid var(--border);
@@ -117,10 +107,10 @@
     font-family: inherit;
     font-size: 13.5px;
     font-weight: 600;
-    padding: 9px 13px;
+    padding: 9px 12px;
     border-radius: 999px;
     cursor: pointer;
-    transition: transform 0.08s ease, background 0.15s ease;
+    transition: transform 0.08s ease, background 0.14s ease;
   }
   .chip:active { transform: scale(0.97); }
   .chip.on {
@@ -128,10 +118,32 @@
     border-color: var(--chip-on-bg);
     color: var(--chip-on-text);
   }
-  .memo-label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
-  textarea {
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .seg-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--chip-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    min-height: 42px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: transform 0.08s ease;
+  }
+  .seg-btn:active { transform: scale(0.98); }
+  .seg-btn.on {
+    background: var(--chip-on-bg);
+    border-color: var(--chip-on-bg);
+    color: var(--chip-on-text);
+  }
+  input[type="text"], textarea {
     width: 100%;
-    min-height: 112px;
     border: 1px solid var(--border);
     border-radius: 12px;
     background: var(--bg);
@@ -139,36 +151,75 @@
     font-family: inherit;
     font-size: 15px;
     line-height: 1.55;
-    padding: 12px;
-    resize: vertical;
+    padding: 11px 12px;
   }
-  textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  input[type="text"]:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  textarea { min-height: 146px; resize: vertical; }
+  .photo-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .photo-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1.5px dashed var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .photo-add input { display: none; }
+  .photo-hint { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; word-break: keep-all; }
+  .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 10px; }
+  .thumb {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb button {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+  }
   .btn-row { display: grid; gap: 8px; margin-top: 10px; }
+  .btn-row.two { grid-template-columns: 1fr 1fr; }
   .btn {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
     width: 100%;
-    min-height: 50px;
-    border-radius: 13px;
+    min-height: 48px;
+    border-radius: 12px;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     text-decoration: none;
     border: 0;
     cursor: pointer;
-    transition: transform 0.08s ease, opacity 0.15s ease;
+    transition: transform 0.08s ease, opacity 0.14s ease;
   }
   .btn:active { transform: scale(0.99); opacity: 0.92; }
-  .btn-naver { background: var(--accent); color: #fff; }
-  .btn-secondary {
-    background: var(--chip-bg);
-    color: var(--text);
-    border: 1px solid var(--border);
-    font-size: 14.5px;
-    min-height: 46px;
+  .btn-make { background: var(--forest); color: #fff; min-height: 50px; font-size: 15.5px; }
+  @media (prefers-color-scheme: dark) {
+    .btn-make { background: #2E6F4E; }
   }
+  .btn-naver { background: var(--accent); color: #fff; min-height: 52px; font-size: 16px; }
   .btn-copy {
     background: var(--forest-bg);
     color: var(--forest);
@@ -176,20 +227,28 @@
     font-size: 14.5px;
     min-height: 46px;
   }
+  .btn-secondary {
+    background: var(--chip-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    min-height: 46px;
+  }
   .cta-card {
     background: var(--card);
     border: 1.5px solid var(--accent);
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 15px;
     margin-bottom: 12px;
   }
-  .cta-hint { font-size: 13px; color: var(--muted); text-align: center; margin: 10px 0 0; }
+  .cta-hint { font-size: 12.5px; color: var(--muted); text-align: center; margin: 9px 0 0; }
+  .char-count { font-size: 12.5px; color: var(--muted); text-align: right; margin: 5px 0 0; }
   .note {
     background: var(--warn-bg);
     color: var(--warn-text);
     border-radius: 13px;
     padding: 12px 14px;
-    font-size: 13px;
+    font-size: 12.5px;
     line-height: 1.55;
     margin-bottom: 14px;
     word-break: keep-all;
@@ -226,52 +285,75 @@
     white-space: nowrap;
   }
   .toast.show { opacity: 1; }
-  .char-count { font-size: 12.5px; color: var(--muted); text-align: right; margin: 4px 0 0; }
+  .hidden { display: none; }
 </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <span class="eyebrow">🏡 별마루 휴스테이</span>
-      <h1>네이버 플레이스<br>후기 작성 안내</h1>
-      <p class="lead">편안한 시간 보내셨나요? 직접 느끼신 솔직한 한 줄이 별마루를 찾는 다음 손님께 큰 도움이 됩니다.</p>
+      <h1>네이버 플레이스 후기 도우미</h1>
+      <p class="lead">고르신 내용과 한 줄 메모로 자연스러운 후기 초안을 바로 만들어 드려요. 고쳐 쓰고 복사해 올려 주세요!</p>
     </header>
 
     <section class="card">
-      <h2 class="card-title">간단 3단계</h2>
-      <ol class="step-list">
-        <li class="step-item">
-          <span class="step-num">1</span>
-          <div><strong>영수증 또는 예약 내역 준비</strong><span class="sub">함께 오신 일행분도 결제 영수증 1장을 각자 촬영해 1인당 1건씩 남기실 수 있어요. (네이버 예약자는 예약 내역에서도 바로 작성 가능)</span></div>
-        </li>
-        <li class="step-item">
-          <span class="step-num">2</span>
-          <div><strong>아래에서 내 후기 메모 적기</strong><span class="sub">선택 사항이에요! 기억에 남는 점만 떠올려 편한 말투로 적어 복사해 가시면 훨씬 쉬워요.</span></div>
-        </li>
-        <li class="step-item">
-          <span class="step-num">3</span>
-          <div><strong>네이버 플레이스에 올리기</strong><span class="sub">초록 버튼을 눌러 사진과 함께 솔직한 후기를 등록해 주세요.</span></div>
-        </li>
-      </ol>
+      <h2 class="card-title"><span class="step-num">1</span>누구랑 다녀오셨나요?</h2>
+      <div class="chips" id="whoChips">
+        <button type="button" class="chip on" data-who="가족">가족</button>
+        <button type="button" class="chip" data-who="친구·모임">친구·모임</button>
+        <button type="button" class="chip" data-who="회사·단체">회사·단체</button>
+        <button type="button" class="chip" data-who="커플·부부">커플·부부</button>
+      </div>
     </section>
 
     <section class="card">
-      <h2 class="card-title">기억에 남는 점 메모하기</h2>
-      <div class="chips" id="chips">
-        <button type="button" class="chip" data-text="깨끗하고 쾌적했어요">깨끗함·청결</button>
-        <button type="button" class="chip" data-text="난방이 따뜻했어요">따뜻한 난방</button>
-        <button type="button" class="chip" data-text="독채라 편하게 쉬었어요">독채 프라이빗</button>
-        <button type="button" class="chip" data-text="침구와 거실이 넉넉했어요">넓은 거실·침구</button>
-        <button type="button" class="chip" data-text="바베큐와 불멍이 즐거웠어요">바베큐·불멍</button>
-        <button type="button" class="chip" data-text="노래방 덕분에 분위기 좋았어요">노래방</button>
-        <button type="button" class="chip" data-text="주차하기 편했어요">편한 주차</button>
-        <button type="button" class="chip" data-text="안내가 친절했어요">친절한 안내</button>
+      <h2 class="card-title"><span class="step-num">2</span>좋았던 점을 골라 주세요 <span class="opt-tag">여러 개 OK</span></h2>
+      <div class="chips" id="pointChips">
+        <button type="button" class="chip" data-key="clean">깨끗함·청결</button>
+        <button type="button" class="chip" data-key="warm">따뜻한 난방</button>
+        <button type="button" class="chip" data-key="private">독채 프라이빗</button>
+        <button type="button" class="chip" data-key="wide">넓은 거실·침구</button>
+        <button type="button" class="chip" data-key="bbq">바베큐·불멍</button>
+        <button type="button" class="chip" data-key="karaoke">노래방</button>
+        <button type="button" class="chip" data-key="parking">편한 주차</button>
+        <button type="button" class="chip" data-key="kind">친절한 안내</button>
+        <button type="button" class="chip" data-key="shop">편의점·맛집 가까움</button>
       </div>
-      <label class="memo-label" for="reviewMemo">내 말투로 자유롭게 다듬어 보세요</label>
-      <textarea id="reviewMemo" placeholder="예: 친구들이랑 1박 했는데 거실이 넓고 난방도 따뜻해서 정말 잘 쉬다 왔어요!"></textarea>
-      <p class="char-count" id="charCount">0자</p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title"><span class="step-num">3</span>짧은 한 줄 메모 & 사진 <span class="opt-tag">선택</span></h2>
+      <input type="text" id="shortNote" placeholder="예: 아이들이 노래방에서 신나게 놀고 아침까지 푹 잤어요">
+      <div class="photo-row" style="margin-top:10px;">
+        <label class="photo-add">
+          📷 올릴 사진 미리 보기
+          <input type="file" id="photoInput" accept="image/*" multiple>
+        </label>
+        <span id="photoCount" style="font-size:13px; color:var(--muted);"></span>
+      </div>
+      <div class="thumbs hidden" id="thumbs"></div>
+      <p class="photo-hint">사진은 휴대폰 안에서만 미리 보여지며 어디에도 저장되지 않아요. 아래 <strong>네이버 플레이스</strong> 화면에서 직접 첨부해 주세요!</p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title"><span class="step-num">4</span>말투 고르고 초안 만들기</h2>
+      <div class="seg" id="toneSeg">
+        <button type="button" class="seg-btn on" data-tone="plain">담백하게</button>
+        <button type="button" class="seg-btn" data-tone="warm">따뜻하게</button>
+        <button type="button" class="seg-btn" data-tone="short">짧게</button>
+      </div>
       <div class="btn-row">
-        <button type="button" class="btn btn-copy" id="copyBtn">📋 작성한 메모 복사하기</button>
+        <button type="button" class="btn btn-make" id="makeBtn">✍️ 후기 초안 만들기</button>
+      </div>
+    </section>
+
+    <section class="card" id="resultCard">
+      <h2 class="card-title">완성된 후기 초안 <span class="opt-tag">자유롭게 수정 가능</span></h2>
+      <textarea id="reviewDraft" placeholder="위에서 ‘후기 초안 만들기’를 누르면 여기에 글이 만들어져요."></textarea>
+      <p class="char-count" id="charCount">0자</p>
+      <div class="btn-row two">
+        <button type="button" class="btn btn-secondary" id="rerollBtn">🔄 다른 표현</button>
+        <button type="button" class="btn btn-copy" id="copyBtn">📋 복사하기</button>
       </div>
     </section>
 
@@ -280,11 +362,11 @@
         <a class="btn btn-naver" href="https://m.place.naver.com/place/2056811979/review/visitor" target="_blank" rel="noopener">✍️ 네이버 플레이스 후기 쓰러 가기</a>
         <a class="btn btn-secondary" href="https://m.place.naver.com/place/2056811979/home" target="_blank" rel="noopener">🏡 별마루 휴스테이 플레이스 보기</a>
       </div>
-      <p class="cta-hint">버튼을 누르면 네이버 플레이스(모바일)로 바로 연결됩니다.</p>
+      <p class="cta-hint">함께 오신 일행분도 결제 영수증 1장을 각자 촬영해 1인당 1건씩 남기실 수 있어요!</p>
     </section>
 
     <div class="note">
-      <strong>안내:</strong> 네이버 정책상 일행끼리 <strong>같은 문구·사진을 복사해 올리거나 대리 작성</strong>하면 리뷰가 노출되지 않을 수 있어요. 꼭 각자 직접 찍은 사진과 본인의 솔직한 문장으로 작성해 주세요 😊
+      <strong>안내:</strong> 네이버 정책상 일행끼리 <strong>똑같은 문구·사진을 그대로 복사</strong>해 올리면 리뷰가 노출되지 않을 수 있어요. 꼭 본인이 직접 겪으신 말투로 조금씩 다듬고, 각자 찍은 사진과 함께 올려 주세요 😊
     </div>
 
     <a class="footer-link" href="https://byeolmaru-stay.github.io/">🗺️ 별마루 주인장 찐단골 지도 보기</a>
@@ -293,12 +375,107 @@
   <div class="toast" id="toast"></div>
 
 <script>
-  const memo = document.getElementById('reviewMemo');
+  const WHO_OPEN = {
+    '가족': {
+      plain: ['가족들과 함께 별마루 휴스테이에 다녀왔어요.', '가족 모임으로 별마루 휴스테이에서 1박 했습니다.', '이번에 가족끼리 남양주 별마루 휴스테이를 다녀왔어요.'],
+      warm: ['오랜만에 가족들과 별마루 휴스테이에서 정말 따뜻한 시간을 보냈어요!', '사랑하는 가족들과 함께 다녀온 별마루 휴스테이, 오래 기억에 남을 것 같아요.', '가족 여행으로 찾은 별마루 휴스테이 덕분에 모두가 활짝 웃고 돌아왔어요!'],
+      short: ['가족들과 별마루 휴스테이 잘 다녀왔어요.', '가족 여행으로 별마루 휴스테이 이용했습니다.']
+    },
+    '친구·모임': {
+      plain: ['친구들과 모임으로 별마루 휴스테이에 다녀왔어요.', '지인들과 함께 별마루 휴스테이에서 하루 묵고 왔습니다.', '모임 장소로 별마루 휴스테이를 이용했어요.'],
+      warm: ['친구들과 오랜만에 모여서 별마루 휴스테이에서 정말 신나게 쉬다 왔어요!', '모임 장소 고민하다 고른 별마루 휴스테이, 덕분에 분위기가 너무 좋았어요.', '함께 간 친구들 모두 만족해서 뿌듯했던 별마루 휴스테이였습니다!'],
+      short: ['친구들과 별마루 휴스테이에서 즐겁게 보냈어요.', '모임으로 별마루 휴스테이 잘 쉬다 왔습니다.']
+    },
+    '회사·단체': {
+      plain: ['단체 일정으로 별마루 휴스테이에 다녀왔습니다.', '여럿이 함께 묵을 숙소로 별마루 휴스테이를 이용했어요.', '단체 모임으로 별마루 휴스테이에서 1박 했습니다.'],
+      warm: ['많은 인원이 함께 움직였는데 별마루 휴스테이 덕분에 정말 편안하고 즐겁게 다녀왔어요!', '단체로 와도 답답함 없이 모두가 편히 쉬어 간 별마루 휴스테이였어요.', '함께 온 분들 모두 만족스러워하신 별마루 휴스테이, 다음에도 또 생각날 것 같아요!'],
+      short: ['단체로 별마루 휴스테이 편하게 잘 이용했습니다.', '여럿이 함께 별마루 휴스테이 잘 다녀왔어요.']
+    },
+    '커플·부부': {
+      plain: ['조용히 쉬러 별마루 휴스테이에 다녀왔어요.', '둘이서 편하게 머물기 위해 별마루 휴스테이를 방문했습니다.', '주말 휴식으로 별마루 휴스테이에서 1박 했어요.'],
+      warm: ['둘만의 여유로운 시간을 보내러 찾은 별마루 휴스테이, 정말 힐링이었어요!', '분위기도 좋고 아늑해서 하루가 금방 지나간 별마루 휴스테이였습니다.', '오랜만에 여유롭게 웃고 쉰 별마루 휴스테이 덕분에 재충전 제대로 했어요!'],
+      short: ['조용하고 편하게 별마루 휴스테이 잘 쉬다 왔어요.', '별마루 휴스테이에서 좋은 시간 보냈습니다.']
+    }
+  };
+
+  const POINTS = {
+    clean: {
+      plain: ['숙소 전반이 깔끔하고 정돈이 잘 되어 있었습니다.', '청결 상태가 좋아서 들어가자마자 기분이 좋았어요.'],
+      warm: ['구석구석 정말 깨끗하게 관리되어 있어서 마음 놓고 편히 쉴 수 있었어요!', '먼지 하나 없이 깔끔해서 머무는 내내 쾌적했습니다.'],
+      short: ['깔끔하고 청결했어요.']
+    },
+    warm: {
+      plain: ['실내 난방이 잘 돼서 따뜻하게 지냈습니다.', '추운 날씨였는데도 실내가 금방 따뜻해졌어요.'],
+      warm: ['바깥은 쌀쌀했는데 난방이 훈훈해서 모두가 따뜻하고 포근하게 잤어요!', '뜨끈한 난방 덕분에 밤새 춥지 않고 꿀잠 잤습니다.'],
+      short: ['난방이 따뜻했어요.']
+    },
+    private: {
+      plain: ['독채라 다른 팀 신경 쓰지 않고 편하게 보냈습니다.', '프라이빗하게 우리끼리 머물 수 있어 좋았어요.'],
+      warm: ['독채 숙소라 눈치 보지 않고 우리끼리 오롯이 즐길 수 있어서 최고였어요!', '프라이빗한 분위기 덕분에 훨씬 더 편안하게 수다 떨며 쉬었습니다.'],
+      short: ['독채라 편하게 쉬었어요.']
+    },
+    wide: {
+      plain: ['거실과 침구 공간이 넉넉해서 불편함이 없었습니다.', '여러 명이 모여 있어도 공간이 여유로웠어요.'],
+      warm: ['거실도 시원하게 넓고 침구도 포근해서 다 같이 모였는데도 전혀 답답하지 않았어요!', '넉넉한 공간과 쾌적한 침구 덕분에 모두가 편안하게 머물렀습니다.'],
+      short: ['거실과 침구가 넉넉했어요.']
+    },
+    bbq: {
+      plain: ['바베큐랑 불멍도 즐기며 알차게 보냈습니다.', '저녁에 바베큐와 불멍 시간이 특히 기억에 남았어요.'],
+      warm: ['맛있는 바베큐에 따뜻한 불멍까지 더해지니 저녁 분위기가 정말 끝내줬어요!', '바베큐와 불멍 덕분에 이야기가 끊이지 않는 행복한 밤이었어요.'],
+      short: ['바베큐와 불멍이 즐거웠어요.']
+    },
+    karaoke: {
+      plain: ['노래방 시설이 있어 저녁 시간이 지루하지 않았어요.', '노래방 덕분에 모임 분위기가 한층 즐거웠습니다.'],
+      warm: ['노래방 덕분에 다 같이 웃고 노래하며 스트레스 싹 풀고 왔어요!', '분위기 띄우는 데 노래방이 정말 한몫했습니다.'],
+      short: ['노래방이 있어서 재밌었어요.']
+    },
+    parking: {
+      plain: ['주차 공간이 넉넉해 차량 이동이 편했습니다.', '주차하기가 수월해서 짐 내리기 좋았어요.'],
+      warm: ['차가 여러 대였는데도 주차가 편해서 도착하자마자 기분 좋게 시작했어요!', '주차 걱정이 없어서 아이들과 짐 챙기기에도 정말 수월했습니다.'],
+      short: ['주차하기 편했어요.']
+    },
+    kind: {
+      plain: ['사장님 안내가 친절하고 응대가 빨랐습니다.', '이용 전후로 세심하게 안내해 주셔서 편했어요.'],
+      warm: ['사장님께서 친절하고 세심하게 챙겨 주셔서 처음 갔는데도 아주 편안했어요!', '문의할 때마다 따뜻하게 응대해 주셔서 감사했습니다.'],
+      short: ['안내가 친절했어요.']
+    },
+    shop: {
+      plain: ['근처에 편의점과 맛집이 가까워 편리했습니다.', '주변에서 필요한 걸 바로 챙기기 좋았어요.'],
+      warm: ['가까이에 편의점이랑 맛있는 곳들이 많아서 급하게 필요한 게 있어도 걱정 없었어요!', '주변 편의시설도 가까워서 여행 동선이 훨씬 편했습니다.'],
+      short: ['주변 편의점·맛집이 가까워요.']
+    }
+  };
+
+  const CLOSE = {
+    plain: ['전반적으로 만족스러워서 다음에도 다시 찾고 싶은 곳이에요.', '기회가 되면 다음 모임에도 또 이용하고 싶습니다.'],
+    warm: ['덕분에 기분 좋은 추억 가득 안고 돌아가요. 다음에 또 놀러 오고 싶어요!', '함께 간 분들 모두 만족한 하루였어요. 다음 계절에도 꼭 다시 오고 싶습니다!'],
+    short: ['만족스럽게 잘 쉬다 왔습니다!', '다음에 또 방문하고 싶어요.']
+  };
+
+  let selectedWho = '가족';
+  let selectedTone = 'plain';
+  let selectedPoints = new Set(['clean', 'warm']);
+  let variantSeed = 0;
+
+  const whoChips = document.querySelectorAll('#whoChips .chip');
+  const pointChips = document.querySelectorAll('#pointChips .chip');
+  const toneBtns = document.querySelectorAll('#toneSeg .seg-btn');
+  const shortNote = document.getElementById('shortNote');
+  const reviewDraft = document.getElementById('reviewDraft');
   const charCount = document.getElementById('charCount');
+  const makeBtn = document.getElementById('makeBtn');
+  const rerollBtn = document.getElementById('rerollBtn');
   const copyBtn = document.getElementById('copyBtn');
+  const photoInput = document.getElementById('photoInput');
+  const thumbs = document.getElementById('thumbs');
+  const photoCount = document.getElementById('photoCount');
   const toast = document.getElementById('toast');
-  const chips = document.querySelectorAll('.chip');
   let toastTimer = null;
+
+  // 기본 추천 2개 살짝 켜 두기 (사용자가 바로 느낌을 보도록)
+  pointChips.forEach(c => {
+    if (selectedPoints.has(c.dataset.key)) c.classList.add('on');
+  });
 
   function showToast(msg) {
     toast.textContent = msg;
@@ -307,49 +484,139 @@
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
   }
 
-  function updateCount() {
-    charCount.textContent = memo.value.length + '자';
+  function pick(arr, offset) {
+    return arr[(variantSeed + offset) % arr.length];
   }
 
-  chips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      const snippet = chip.dataset.text;
-      const isOn = chip.classList.toggle('on');
-      if (isOn) {
-        if (!memo.value.includes(snippet)) {
-          memo.value = memo.value.trim() ? (memo.value.trim() + ' ' + snippet + '.') : (snippet + '.');
-        }
-      } else {
-        memo.value = memo.value
-          .replace(snippet + '.', '')
-          .replace(snippet, '')
-          .replace(/\s{2,}/g, ' ')
-          .trim();
-      }
-      updateCount();
+  function updateCount() {
+    charCount.textContent = reviewDraft.value.length + '자';
+  }
+
+  function buildDraft() {
+    const parts = [];
+    parts.push(pick(WHO_OPEN[selectedWho][selectedTone], 0));
+
+    const keys = Array.from(selectedPoints);
+    if (selectedTone === 'short') {
+      const shortPhrases = keys.slice(0, 4).map(k => POINTS[k].short[0]);
+      if (shortPhrases.length) parts.push(shortPhrases.join(' '));
+    } else {
+      keys.forEach((k, i) => {
+        const list = POINTS[k][selectedTone];
+        parts.push(pick(list, i));
+      });
+    }
+
+    const note = shortNote.value.trim();
+    if (note) {
+      const endChar = note.slice(-1);
+      parts.push(/[.!?~]$/.test(endChar) ? note : note + '.');
+    }
+
+    parts.push(pick(CLOSE[selectedTone], 1));
+    reviewDraft.value = selectedTone === 'short' ? parts.join(' ') : parts.join('\n');
+    updateCount();
+  }
+
+  whoChips.forEach(btn => {
+    btn.addEventListener('click', () => {
+      whoChips.forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      selectedWho = btn.dataset.who;
     });
   });
 
-  memo.addEventListener('input', updateCount);
+  pointChips.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.key;
+      const on = btn.classList.toggle('on');
+      if (on) selectedPoints.add(k);
+      else selectedPoints.delete(k);
+    });
+  });
+
+  toneBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      toneBtns.forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      selectedTone = btn.dataset.tone;
+      if (reviewDraft.value.trim()) buildDraft();
+    });
+  });
+
+  makeBtn.addEventListener('click', () => {
+    variantSeed = Math.floor(Math.random() * 100);
+    buildDraft();
+    document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast('후기 초안이 완성됐어요! 편하게 고쳐 보세요 😊');
+  });
+
+  rerollBtn.addEventListener('click', () => {
+    variantSeed += 1;
+    buildDraft();
+    showToast('다른 표현으로 바꿔 봤어요!');
+  });
+
+  reviewDraft.addEventListener('input', updateCount);
 
   copyBtn.addEventListener('click', async () => {
-    const text = memo.value.trim();
+    const text = reviewDraft.value.trim();
     if (!text) {
-      showToast('먼저 위에서 메모를 적어 주세요!');
-      memo.focus();
+      showToast('먼저 후기 초안을 만들어 주세요!');
       return;
     }
     try {
       await navigator.clipboard.writeText(text);
       showToast('복사 완료! 네이버 리뷰창에 붙여 넣으세요 😊');
     } catch (e) {
-      memo.focus();
-      memo.select();
+      reviewDraft.focus();
+      reviewDraft.select();
       let ok = false;
       try { ok = document.execCommand('copy'); } catch (_) {}
       showToast(ok ? '복사 완료! 네이버 리뷰창에 붙여 넣으세요 😊' : '글씨를 길게 눌러 복사해 주세요!');
     }
   });
+
+  let photos = [];
+  function renderPhotos() {
+    thumbs.innerHTML = '';
+    if (!photos.length) {
+      thumbs.classList.add('hidden');
+      photoCount.textContent = '';
+      return;
+    }
+    thumbs.classList.remove('hidden');
+    photoCount.textContent = photos.length + '장 선택됨';
+    photos.forEach((p, idx) => {
+      const box = document.createElement('div');
+      box.className = 'thumb';
+      const img = document.createElement('img');
+      img.src = p.url;
+      img.alt = '선택한 사진';
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.textContent = '×';
+      del.setAttribute('aria-label', '사진 빼기');
+      del.addEventListener('click', () => {
+        URL.revokeObjectURL(p.url);
+        photos.splice(idx, 1);
+        renderPhotos();
+      });
+      box.appendChild(img);
+      box.appendChild(del);
+      thumbs.appendChild(box);
+    });
+  }
+
+  photoInput.addEventListener('change', () => {
+    const files = Array.from(photoInput.files || []).slice(0, 8 - photos.length);
+    files.forEach(f => photos.push({ url: URL.createObjectURL(f) }));
+    photoInput.value = '';
+    renderPhotos();
+  });
+
+  // 첫 진입 시 바로 예시 초안 1개 생성해 빈 화면이 아니게
+  buildDraft();
 </script>
 </body>
 </html>
