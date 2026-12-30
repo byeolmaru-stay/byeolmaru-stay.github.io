@@ -534,7 +534,8 @@
   }
 
   function updateCount() {
-    charCount.textContent = reviewDraft.value.length + '자';
+    const len = reviewDraft.value.length;
+    charCount.textContent = `${len}자 (권장 80~100자)`;
   }
 
   function getCountText() {
@@ -544,40 +545,138 @@
     return raw + '이 ';
   }
 
+  const POINT_ADJ = {
+    clean: '숙소가 깨끗하고',
+    warm: '난방이 따뜻하고',
+    private: '독채라 프라이빗하고',
+    wide: '거실이 넓고',
+    bbq: '바베큐·불멍이 재밌고',
+    karaoke: '노래방이 신나고',
+    parking: '주차가 편하고',
+    kind: '안내가 친절하고',
+    shop: '근처 편의점이 가깝고'
+  };
+  const POINT_END = {
+    clean: '깔끔했어요.',
+    warm: '난방이 따뜻했어요.',
+    private: '독채라 편했어요.',
+    wide: '거실이 넓어 좋았어요.',
+    bbq: '바베큐·불멍이 좋았어요.',
+    karaoke: '노래방이 재밌었어요.',
+    parking: '주차가 편했어요.',
+    kind: '친절해서 좋았어요.',
+    shop: '편의점이 가까워 편했어요.'
+  };
+
+  function buildFeat(keys, maxPts) {
+    const pickKeys = keys.slice(0, maxPts);
+    if (!pickKeys.length) return '숙소가 깔끔하고 편안했어요.';
+    if (pickKeys.length === 1) return POINT_END[pickKeys[0]];
+    const last = pickKeys[pickKeys.length - 1];
+    const head = pickKeys.slice(0, -1).map(k => POINT_ADJ[k]).join(' ');
+    return `${head} ${POINT_END[last]}`;
+  }
+
+  function getWhoText() {
+    if (selectedWho === 'custom') return whoCustom.value.trim() || '소중한 사람들';
+    return selectedWho;
+  }
+
+  function getCountWord() {
+    let raw = selectedCount === 'custom' ? countCustom.value.trim() : selectedCount;
+    if (!raw) return '';
+    if (/^\d+$/.test(raw)) raw += '명';
+    return raw;
+  }
+
+  function fitLength(text, tone) {
+    // 100자 초과 시 문장 끝을 해치지 않고 보조 문구/여백 정리
+    let out = text.replace(/\s+/g, ' ').trim();
+    if (out.length > 100) {
+      out = out.replace(/ 정말 추천해요!| 다음에도 또 오고 싶어요!| 재방문 의사 있어요\./g, '').trim();
+    }
+    if (out.length > 100) {
+      out = out.replace(/ 별마루 휴스테이/g, '').trim();
+    }
+    // 80자 미만이면 자연스러운 마무리 문구로 보강
+    const pads = tone === 'warm'
+      ? [' 정말 행복했어요!', ' 다음에도 꼭 다시 오고 싶어요!', ' 좋은 추억 가득 안고 갑니다!']
+      : tone === 'short'
+        ? [' 추천해요.', ' 또 오고 싶어요.', ' 만족합니다.']
+        : [' 다음에도 또 찾고 싶어요.', ' 편히 잘 쉬고 갑니다.', ' 전반적으로 만족스러웠어요.'];
+    let pi = 0;
+    while (out.length < 80 && pi < pads.length) {
+      const next = out + pads[(variantSeed + pi) % pads.length];
+      if (next.length <= 100) out = next;
+      else break;
+      pi++;
+    }
+    if (out.length > 100) {
+      // 최후 안전장치: 100자 이내 자연스러운 마침표
+      out = out.slice(0, 99).replace(/[,\s·]+$/, '') + '.';
+    }
+    return out;
+  }
+
   function buildDraft() {
-    const parts = [];
-    const cText = getCountText();
-    if (selectedWho === 'custom') {
-      const label = whoCustom.value.trim() || '소중한 사람들';
-      parts.push(buildCustomOpen(label, cText, selectedTone));
-    } else {
-      const tmpl = pick(WHO_OPEN[selectedWho][selectedTone], 0);
-      parts.push(tmpl.replace('{C}', cText));
-    }
-
+    const who = getWhoText();
+    const cnt = getCountWord();
+    const whoCnt = cnt ? `${who} ${cnt}` : who;
     const keys = Array.from(selectedPoints);
-    if (selectedTone === 'short') {
-      const shortPhrases = keys.slice(0, 4).map(k => POINTS[k].short[0]);
-      if (shortPhrases.length) parts.push(shortPhrases.join(' '));
-    } else {
-      keys.forEach((k, i) => {
-        const list = POINTS[k][selectedTone];
-        parts.push(pick(list, i));
-      });
-    }
+    const note = shortNote.value.trim().replace(/[.!?~]+$/, '');
 
-    const note = shortNote.value.trim();
+    // 선택한 장점 중 2~3개를 자연스럽게 묶기
+    const maxPts = note ? 2 : 3;
+    let feat = buildFeat(keys, maxPts);
+
+    const openings = {
+      plain: [
+        `${whoCnt} 서울 근교 남양주 독채펜션 별마루 휴스테이 다녀왔어요.`,
+        `서울 근교 남양주 독채펜션 별마루 휴스테이에서 ${whoCnt} 잘 쉬었어요.`
+      ],
+      warm: [
+        `${whoCnt} 찾은 서울 근교 남양주 독채펜션 별마루 휴스테이, 너무 좋았어요!`,
+        `서울 근교 남양주 독채펜션 별마루 휴스테이 덕분에 ${whoCnt} 힐링했어요!`
+      ],
+      short: [
+        `${whoCnt} 서울 근교 남양주 독채펜션 별마루 휴스테이 이용했어요.`,
+        `서울 근교 남양주 독채펜션에서 ${whoCnt} 편히 쉬고 왔습니다.`
+      ]
+    };
+
+    const closings = {
+      plain: ['재방문 의사 있어요.', '다음에도 또 오고 싶어요.'],
+      warm: ['다음에도 꼭 오고 싶어요!', '좋은 추억 만들고 가요!'],
+      short: ['추천합니다.', '만족스러웠어요.']
+    };
+
+    const open = pick(openings[selectedTone], 0);
+    const close = pick(closings[selectedTone], 1);
+    const parts = [open, feat];
     if (note) {
-      const endChar = note.slice(-1);
-      parts.push(/[.!?~]$/.test(endChar) ? note : note + '.');
+      const shortNoteCut = note.length > 22 ? note.slice(0, 22).trim() : note;
+      parts.push(shortNoteCut + '.');
+    }
+    parts.push(close);
+
+    // 100자 넘으면 장점 개수부터 줄여서 자연스럽게 맞추기
+    let draft = parts.join(' ');
+    if (draft.length > 100 && keys.length > 1) {
+      const p2 = [open, buildFeat(keys, 2)];
+      if (note) p2.push((note.length > 15 ? note.slice(0, 15).trim() : note) + '.');
+      p2.push(close);
+      draft = p2.join(' ');
+    }
+    if (draft.length > 100) {
+      draft = [open, buildFeat(keys, 1), close].join(' ');
+    }
+    draft = fitLength(draft, selectedTone);
+
+    // 필수 키워드 안전 확인
+    if (!draft.includes('서울 근교') || !draft.includes('남양주 독채펜션')) {
+      draft = fitLength(`서울 근교 남양주 독채펜션 별마루 휴스테이에서 ${whoCnt} 편히 쉬다 왔어요. ${feat}`, selectedTone);
     }
 
-    parts.push(pick(CLOSE[selectedTone], 1));
-    let draft = selectedTone === 'short' ? parts.join(' ') : parts.join('\n');
-    if (!draft.includes('서울 근교') || !draft.includes('남양주 독채펜션')) {
-      parts.splice(parts.length - 1, 0, KEYWORD_LINE[selectedTone]);
-      draft = selectedTone === 'short' ? parts.join(' ') : parts.join('\n');
-    }
     reviewDraft.value = draft;
     updateCount();
   }
