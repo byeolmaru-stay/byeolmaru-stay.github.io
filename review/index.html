@@ -598,18 +598,26 @@
     if (out.length > 100) {
       out = out.replace(/ 별마루 휴스테이/g, '').trim();
     }
-    // 80자 미만이면 자연스러운 마무리 문구로 보강
+    // 80자 미만이면 자연스러운 마무리 문구로 보강 (이미 쓴 표현은 건너뜀)
     const pads = tone === 'warm'
-      ? [' 정말 행복했어요!', ' 다음에도 꼭 다시 오고 싶어요!', ' 좋은 추억 가득 안고 갑니다!']
+      ? [' 정말 행복했어요!', ' 다음에도 꼭 다시 오고 싶어요!', ' 좋은 추억 가득 안고 갑니다!', ' 함께한 분들 모두 만족했어요!', ' 아늑하고 편안한 시간이었어요!', ' 감사한 마음으로 돌아갑니다!']
       : tone === 'short'
-        ? [' 추천해요.', ' 또 오고 싶어요.', ' 만족합니다.']
-        : [' 다음에도 또 찾고 싶어요.', ' 편히 잘 쉬고 갑니다.', ' 전반적으로 만족스러웠어요.'];
-    let pi = 0;
-    while (out.length < 80 && pi < pads.length) {
-      const next = out + pads[(variantSeed + pi) % pads.length];
+        ? [' 추천해요.', ' 또 오고 싶어요.', ' 만족합니다.', ' 깔끔하고 좋았어요.', ' 편히 쉬다 갑니다.', ' 가성비 좋아요.', ' 다음에 또 이용할게요.']
+        : [' 다음에도 또 찾고 싶어요.', ' 편히 잘 쉬고 갑니다.', ' 전반적으로 만족스러웠어요.', ' 깔끔해서 좋았어요.', ' 다시 찾고 싶은 곳이에요.', ' 가족·모임 장소로 추천해요.'];
+    const dupGroups = [/추천/, /만족/, /(오고 싶|찾고 싶|다시 오|재방문|또 이용|다음에 또|방문)/, /추억/, /행복/, /깔끔/, /아늑/, /감사/, /가성비/, /(쉬다 갑|쉬고 갑|쉬고 왔|쉬었|쉬다 왔)/];
+    const isDup = pad => dupGroups.some(re => re.test(pad) && re.test(out));
+    for (let pi = 0; pi < pads.length && out.length < 80; pi++) {
+      const pad = pads[(variantSeed + pi) % pads.length];
+      if (isDup(pad)) continue;
+      const next = out + pad;
       if (next.length <= 100) out = next;
-      else break;
-      pi++;
+    }
+    if (out.length < 80) {
+      const extra = [' 좋았어요.', ' 괜찮았어요.', ' 편안했어요.'];
+      for (let i = 0; i < extra.length && out.length < 80; i++) {
+        const next = out + extra[i];
+        if (next.length <= 100) out = next;
+      }
     }
     if (out.length > 100) {
       // 최후 안전장치: 100자 이내 자연스러운 마침표
