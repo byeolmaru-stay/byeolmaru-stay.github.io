@@ -120,8 +120,8 @@
   }
   .seg {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
   }
   .seg-btn {
     appearance: none;
@@ -220,6 +220,7 @@
     .btn-make { background: #2E6F4E; }
   }
   .btn-naver { background: var(--accent); color: #fff; min-height: 52px; font-size: 16px; }
+  .btn-airbnb { background: #FF385C; color: #fff; min-height: 50px; font-size: 15.5px; }
   .btn-copy {
     background: var(--forest-bg);
     color: var(--forest);
@@ -329,6 +330,7 @@
         <button type="button" class="chip" data-key="warm">따뜻한 난방</button>
         <button type="button" class="chip" data-key="private">독채 프라이빗</button>
         <button type="button" class="chip" data-key="wide">넓은 거실·침구</button>
+        <button type="button" class="chip" data-key="dining">독립된 다이닝룸</button>
         <button type="button" class="chip" data-key="bbq">바베큐·불멍</button>
         <button type="button" class="chip" data-key="karaoke">노래방</button>
         <button type="button" class="chip" data-key="parking">편한 주차</button>
@@ -352,11 +354,10 @@
     </section>
 
     <section class="card">
-      <h2 class="card-title"><span class="step-num">5</span>말투 고르고 초안 만들기</h2>
+      <h2 class="card-title"><span class="step-num">5</span>길이 고르고 초안 만들기</h2>
       <div class="seg" id="toneSeg">
-        <button type="button" class="seg-btn on" data-tone="plain">담백하게</button>
-        <button type="button" class="seg-btn" data-tone="warm">따뜻하게</button>
-        <button type="button" class="seg-btn" data-tone="short">짧게</button>
+        <button type="button" class="seg-btn on" data-tone="short">짧게 (80~100자)</button>
+        <button type="button" class="seg-btn" data-tone="long">길게 (150~300자)</button>
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-make" id="makeBtn">✍️ 후기 초안 만들기</button>
@@ -376,9 +377,10 @@
     <section class="cta-card">
       <div class="btn-row" style="margin-top:0;">
         <a class="btn btn-naver" href="https://m.place.naver.com/place/2056811979/review/visitor" target="_blank" rel="noopener">✍️ 네이버 플레이스 후기 쓰러 가기</a>
+        <a class="btn btn-airbnb" href="https://www.airbnb.co.kr/trips/v1" target="_blank" rel="noopener">🏡 에어비앤비 후기 쓰러 가기</a>
         <a class="btn btn-secondary" href="https://m.place.naver.com/place/2056811979/home" target="_blank" rel="noopener">🏡 별마루 휴스테이 플레이스 보기</a>
       </div>
-      <p class="cta-hint">함께 오신 일행분도 결제 영수증 1장을 각자 촬영해 1인당 1건씩 남기실 수 있어요!</p>
+      <p class="cta-hint">네이버는 결제 영수증 1장을 일행 각자 촬영해 1인당 1건씩, 에어비앤비는 로그인 후 [여행] → 별마루 휴스테이에서 작성하실 수 있어요!</p>
     </section>
 
     <div class="note">
@@ -450,6 +452,11 @@
       warm: ['거실도 시원하게 넓고 침구도 포근해서 다 같이 모였는데도 전혀 답답하지 않았어요!', '넉넉한 공간과 쾌적한 침구 덕분에 모두가 편안하게 머물렀습니다.'],
       short: ['거실과 침구가 넉넉했어요.']
     },
+    dining: {
+      plain: ['다이닝룸이 따로 분리되어 있어 식사와 모임 시간을 편하게 보냈습니다.', '독립된 다이닝룸 덕분에 여럿이 모여 이야기 나누기 좋았어요.'],
+      warm: ['독립된 다이닝룸이 따로 있어서 밤늦게까지 편하게 도란도란 이야기 나눴어요!', '잠자리와 다이닝룸이 분리되어 있어 훨씬 쾌적하고 여유롭게 머물렀습니다!'],
+      short: ['독립된 다이닝룸이 좋았어요.']
+    },
     bbq: {
       plain: ['바베큐랑 불멍도 즐기며 알차게 보냈습니다.', '저녁에 바베큐와 불멍 시간이 특히 기억에 남았어요.'],
       warm: ['맛있는 바베큐에 따뜻한 불멍까지 더해지니 저녁 분위기가 정말 끝내줬어요!', '바베큐와 불멍 덕분에 이야기가 끊이지 않는 행복한 밤이었어요.'],
@@ -492,7 +499,7 @@
 
   let selectedWho = '가족';
   let selectedCount = '';
-  let selectedTone = 'plain';
+  let selectedTone = 'short';
   let selectedPoints = new Set(['clean', 'warm']);
   let variantSeed = 0;
 
@@ -533,16 +540,16 @@
     return arr[(variantSeed + offset) % arr.length];
   }
 
-  function updateCount() {
-    const len = reviewDraft.value.length;
-    charCount.textContent = `${len}자 (권장 80~100자)`;
+  function getWhoText() {
+    if (selectedWho === 'custom') return whoCustom.value.trim() || '소중한 사람들';
+    return selectedWho;
   }
 
-  function getCountText() {
+  function getCountWord() {
     let raw = selectedCount === 'custom' ? countCustom.value.trim() : selectedCount;
     if (!raw) return '';
     if (/^\d+$/.test(raw)) raw += '명';
-    return raw + '이 ';
+    return raw;
   }
 
   const POINT_ADJ = {
@@ -550,6 +557,7 @@
     warm: '난방이 따뜻하고',
     private: '독채라 프라이빗하고',
     wide: '거실이 넓고',
+    dining: '독립된 다이닝룸이 있고',
     bbq: '바베큐·불멍이 재밌고',
     karaoke: '노래방이 신나고',
     parking: '주차가 편하고',
@@ -561,8 +569,9 @@
     warm: '난방이 따뜻했어요.',
     private: '독채라 편했어요.',
     wide: '거실이 넓어 좋았어요.',
+    dining: '독립된 다이닝룸이 좋았어요.',
     bbq: '바베큐·불멍이 좋았어요.',
-    karaoke: '노래방이 재밌었어요.',
+    karaoke: '노래방이 신나서 좋았어요.',
     parking: '주차가 편했어요.',
     kind: '친절해서 좋았어요.',
     shop: '편의점이 가까워 편했어요.'
@@ -577,114 +586,145 @@
     return `${head} ${POINT_END[last]}`;
   }
 
-  function getWhoText() {
-    if (selectedWho === 'custom') return whoCustom.value.trim() || '소중한 사람들';
-    return selectedWho;
+  function updateCount() {
+    const len = reviewDraft.value.length;
+    const range = selectedTone === 'long' ? '길게: 150~300자' : '짧게: 80~100자';
+    charCount.textContent = `${len}자 (${range})`;
   }
 
-  function getCountWord() {
-    let raw = selectedCount === 'custom' ? countCustom.value.trim() : selectedCount;
-    if (!raw) return '';
-    if (/^\d+$/.test(raw)) raw += '명';
-    return raw;
+  function whoPhrase() {
+    const raw = getWhoText();
+    const map = {
+      '가족': '가족과 함께',
+      '친구·모임': '친구들과 함께',
+      '회사·단체': '회사·단체 모임으로',
+      '교회': '교회 분들과 함께',
+      '커플·부부': '커플·부부 둘이서'
+    };
+    return map[raw] || `${raw.replace(/\s*모임$/, '')} 모임으로`;
   }
 
-  function fitLength(text, tone) {
-    // 100자 초과 시 문장 끝을 해치지 않고 보조 문구/여백 정리
-    let out = text.replace(/\s+/g, ' ').trim();
-    if (out.length > 100) {
-      out = out.replace(/ 정말 추천해요!| 다음에도 또 오고 싶어요!| 재방문 의사 있어요\./g, '').trim();
-    }
-    if (out.length > 100) {
-      out = out.replace(/ 별마루 휴스테이/g, '').trim();
-    }
-    // 80자 미만이면 자연스러운 마무리 문구로 보강 (이미 쓴 표현은 건너뜀)
-    const pads = tone === 'warm'
-      ? [' 정말 행복했어요!', ' 다음에도 꼭 다시 오고 싶어요!', ' 좋은 추억 가득 안고 갑니다!', ' 함께한 분들 모두 만족했어요!', ' 아늑하고 편안한 시간이었어요!', ' 감사한 마음으로 돌아갑니다!']
-      : tone === 'short'
-        ? [' 추천해요.', ' 또 오고 싶어요.', ' 만족합니다.', ' 깔끔하고 좋았어요.', ' 편히 쉬다 갑니다.', ' 편안한 시간이었어요.', ' 다음에 또 이용할게요.']
-        : [' 다음에도 또 찾고 싶어요.', ' 편히 잘 쉬고 갑니다.', ' 전반적으로 만족스러웠어요.', ' 깔끔해서 좋았어요.', ' 다시 찾고 싶은 곳이에요.', ' 가족·모임 장소로 추천해요.'];
-    const dupGroups = [/추천/, /만족/, /(오고 싶|찾고 싶|다시 오|재방문|또 이용|다음에 또|방문)/, /추억/, /행복/, /깔끔/, /아늑/, /감사/, /(쉬다 갑|쉬고 갑|쉬고 왔|쉬었|쉬다 왔)/, /편안한 시간/];
-    const isDup = pad => dupGroups.some(re => re.test(pad) && re.test(out));
-    for (let pi = 0; pi < pads.length && out.length < 80; pi++) {
-      const pad = pads[(variantSeed + pi) % pads.length];
-      if (isDup(pad)) continue;
-      const next = out + pad;
-      if (next.length <= 100) out = next;
-    }
-    if (out.length < 80) {
-      const extra = [' 좋았어요.', ' 괜찮았어요.', ' 편안했어요.'];
-      for (let i = 0; i < extra.length && out.length < 80; i++) {
-        const next = out + extra[i];
-        if (next.length <= 100) out = next;
+  function fitRange(text, minLen, maxLen, mode, avoid = '') {
+    let out = text.replace(/[ \t]+/g, ' ').replace(/\n{2,}/g, '\n').trim();
+    if (mode === 'short') {
+      out = out.replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
+      if (out.length > maxLen) {
+        out = out.replace(/ 정말 추천해요!| 다음에도 또 오고 싶어요!| 재방문 의사 있어요\./g, '').trim();
       }
+      if (out.length > maxLen) {
+        out = out.replace(/ 별마루 휴스테이/g, '').trim();
+      }
+      const shortPads = [' 숙소도 깔끔하고 쾌적했어요.', ' 주변도 조용하고 한적했어요.', ' 침구와 공간도 편안했어요.', ' 함께한 모두가 좋아했어요.', ' 편히 쉬다 갈 수 있었어요.'];
+      const dupGroups = [/추천/, /만족/, /좋았/, /(오고 싶|찾고 싶|다시 오|재방문|또 이용|다음에 또|방문)/, /깔끔/, /(쉬다 갑|쉬고 갑|쉬고 왔|쉬었|쉬다 왔|쉬다 갈)/, /편안/, /기분 좋게/];
+      const isDup = pad => dupGroups.some(re => re.test(pad) && (re.test(out) || re.test(avoid)));
+      for (let i = 0; i < shortPads.length && out.length < minLen; i++) {
+        const pad = shortPads[(variantSeed + i) % shortPads.length];
+        if (isDup(pad)) continue;
+        if (out.length + pad.length <= maxLen) out += pad;
+      }
+      if (out.length < minLen) {
+        for (const ex of [' 좋았어요.', ' 괜찮았어요.', ' 여유로웠어요.']) {
+          if (out.length < minLen && out.length + ex.length <= maxLen && !isDup(ex)) out += ex;
+        }
+      }
+      if (out.length > maxLen) {
+        out = out.slice(0, maxLen - 1).replace(/[.,\s·]+$/, '') + '.';
+      }
+      return out;
     }
-    if (out.length > 100) {
-      // 최후 안전장치: 100자 이내 자연스러운 마침표
-      out = out.slice(0, 99).replace(/[,\s·]+$/, '') + '.';
+
+    // long (150~300자)
+    const longPads = [
+      ' 숙소 주변 공기도 맑고 조용해서 마음까지 편안하게 쉬다 왔어요.',
+      ' 침구와 생활 공간도 잘 정돈되어 있어 머무는 내내 불편함이 없었습니다.',
+      ' 체크인부터 체크아웃까지 안내가 명확해서 처음 방문했는데도 정말 수월했어요.',
+      ' 서울 근교에서 부담 없이 다녀올 수 있는 독채 숙소라 다음 모임에도 또 찾고 싶어요.'
+    ];
+    const longDups = [/공기도 맑고/, /정돈되어 있어/, /체크인부터/, /(부담 없이 다녀올|찾고 싶)/];
+    for (let i = 0; i < longPads.length && out.length < minLen; i++) {
+      const idx = (variantSeed + i) % longPads.length;
+      if (longDups[idx].test(out) || longDups[idx].test(avoid)) continue;
+      if (out.length + longPads[idx].length <= maxLen) out += longPads[idx];
+    }
+    if (out.length > maxLen) {
+      // 문장 단위로 300자 이내 깔끔하게 자르기
+      const sentences = out.match(/[^.!?]+[.!?]/g) || [out];
+      let rebuilt = '';
+      for (const s of sentences) {
+        const next = (rebuilt ? rebuilt + ' ' : '') + s.trim();
+        if (next.length <= maxLen) rebuilt = next;
+        else break;
+      }
+      out = rebuilt.length >= minLen ? rebuilt : out.slice(0, maxLen - 1).replace(/[.,\s·]+$/, '') + '.';
     }
     return out;
   }
 
   function buildDraft() {
-    const who = getWhoText();
+    const whoP = whoPhrase();
     const cnt = getCountWord();
-    const whoCnt = cnt ? `${who} ${cnt}` : who;
+    const cntClause = cnt ? `${cnt}이 ` : '';
     const keys = Array.from(selectedPoints);
     const note = shortNote.value.trim().replace(/[.!?~]+$/, '');
 
-    // 선택한 장점 중 2~3개를 자연스럽게 묶기
-    const maxPts = note ? 2 : 3;
-    let feat = buildFeat(keys, maxPts);
+    if (selectedTone === 'short') {
+      const maxPts = note ? 2 : 3;
+      const opens = [
+        `${whoP} ${cntClause}서울 근교 남양주 독채펜션 별마루 휴스테이 다녀왔어요.`,
+        `서울 근교 남양주 독채펜션 별마루 휴스테이에서 ${whoP} ${cntClause}잘 쉬었어요.`
+      ];
+      const closes = ['다음에도 또 오고 싶을 만큼 좋았어요.', '전반적으로 만족스러웠어요.', '지인에게 추천하고 싶은 곳이에요.'];
+      const open = pick(opens, 0).replace(/\s+/g, ' ');
+      const close = pick(closes, 1);
+      const bodyMin = 80 - close.length - 1;
+      const bodyMax = 100 - close.length - 1;
+      const bodyWith = (feat, noteLen) => {
+        const bp = [open, feat];
+        if (note) bp.push((note.length > noteLen ? note.slice(0, noteLen).trim() : note) + '.');
+        return bp.join(' ');
+      };
 
-    const openings = {
-      plain: [
-        `${whoCnt} 서울 근교 남양주 독채펜션 별마루 휴스테이 다녀왔어요.`,
-        `서울 근교 남양주 독채펜션 별마루 휴스테이에서 ${whoCnt} 잘 쉬었어요.`
-      ],
-      warm: [
-        `${whoCnt} 찾은 서울 근교 남양주 독채펜션 별마루 휴스테이, 너무 좋았어요!`,
-        `서울 근교 남양주 독채펜션 별마루 휴스테이 덕분에 ${whoCnt} 힐링했어요!`
-      ],
-      short: [
-        `${whoCnt} 서울 근교 남양주 독채펜션 별마루 휴스테이 이용했어요.`,
-        `서울 근교 남양주 독채펜션에서 ${whoCnt} 편히 쉬고 왔습니다.`
-      ]
-    };
+      let body = bodyWith(buildFeat(keys, maxPts), 18);
+      if (body.length > bodyMax && keys.length > 1) body = bodyWith(buildFeat(keys, 2), 14);
+      if (body.length > bodyMax) body = [open, buildFeat(keys, 1)].join(' ');
 
-    const closings = {
-      plain: ['재방문 의사 있어요.', '다음에도 또 오고 싶어요.'],
-      warm: ['다음에도 꼭 오고 싶어요!', '좋은 추억 만들고 가요!'],
-      short: ['추천합니다.', '만족스러웠어요.']
-    };
-
-    const open = pick(openings[selectedTone], 0);
-    const close = pick(closings[selectedTone], 1);
-    const parts = [open, feat];
-    if (note) {
-      const shortNoteCut = note.length > 22 ? note.slice(0, 22).trim() : note;
-      parts.push(shortNoteCut + '.');
+      let draft = fitRange(body, bodyMin, bodyMax, 'short', close) + ' ' + close;
+      if (!draft.includes('서울 근교') || !draft.includes('남양주 독채펜션')) {
+        const fbBody = `서울 근교 남양주 독채펜션 별마루 휴스테이에서 ${whoP} ${cntClause}편히 쉬었어요. ${buildFeat(keys, 1)}`;
+        draft = fitRange(fbBody, bodyMin, bodyMax, 'short', close) + ' ' + close;
+      }
+      reviewDraft.value = draft;
+      updateCount();
+      return;
     }
-    parts.push(close);
 
-    // 100자 넘으면 장점 개수부터 줄여서 자연스럽게 맞추기
-    let draft = parts.join(' ');
-    if (draft.length > 100 && keys.length > 1) {
-      const p2 = [open, buildFeat(keys, 2)];
-      if (note) p2.push((note.length > 15 ? note.slice(0, 15).trim() : note) + '.');
-      p2.push(close);
-      draft = p2.join(' ');
-    }
-    if (draft.length > 100) {
-      draft = [open, buildFeat(keys, 1), close].join(' ');
-    }
-    draft = fitLength(draft, selectedTone);
+    // long (150~300자)
+    const longOpens = [
+      `${whoP} ${cntClause}서울 근교 남양주 독채펜션 별마루 휴스테이에 다녀왔어요.`,
+      `이번 모임은 ${whoP} ${cntClause}서울 근교 남양주 독채펜션 별마루 휴스테이에서 보냈습니다.`
+    ];
+    const bodyParts = [pick(longOpens, 0).replace(/\s+/g, ' ')];
+    const useKeys = keys.length ? keys.slice(0, 5) : ['clean', 'warm'];
+    useKeys.forEach((k, i) => {
+      const style = (variantSeed + i) % 2 === 0 ? 'plain' : 'warm';
+      const arr = POINTS[k][style] || POINTS[k].plain;
+      bodyParts.push(pick(arr, i));
+    });
+    if (note) bodyParts.push(note + '.');
+    const longCloses = [
+      '전반적으로 만족스러워서 다음에도 꼭 다시 찾고 싶은 숙소예요!',
+      '함께한 분들 모두 편하게 잘 쉬었다며 다음에 또 오자고 했어요.'
+    ];
+    const longClose = pick(longCloses, 1);
+    const longMin = 150 - longClose.length - 1;
+    const longMax = 300 - longClose.length - 1;
+    const body = bodyParts.join(' ');
 
-    // 필수 키워드 안전 확인
+    let draft = fitRange(body, longMin, longMax, 'long', longClose) + ' ' + longClose;
     if (!draft.includes('서울 근교') || !draft.includes('남양주 독채펜션')) {
-      draft = fitLength(`서울 근교 남양주 독채펜션 별마루 휴스테이에서 ${whoCnt} 편히 쉬다 왔어요. ${feat}`, selectedTone);
+      const fbBody = `서울 근교 남양주 독채펜션 별마루 휴스테이에서 ${whoP} ${cntClause}편히 쉬었어요. ${bodyParts.slice(1).join(' ')}`;
+      draft = fitRange(fbBody, longMin, longMax, 'long', longClose) + ' ' + longClose;
     }
-
     reviewDraft.value = draft;
     updateCount();
   }
@@ -750,13 +790,13 @@
     }
     try {
       await navigator.clipboard.writeText(text);
-      showToast('복사 완료! 네이버 리뷰창에 붙여 넣으세요 😊');
+      showToast('복사 완료! 네이버·에어비앤비 후기창에 붙여 넣으세요 😊');
     } catch (e) {
       reviewDraft.focus();
       reviewDraft.select();
       let ok = false;
       try { ok = document.execCommand('copy'); } catch (_) {}
-      showToast(ok ? '복사 완료! 네이버 리뷰창에 붙여 넣으세요 😊' : '글씨를 길게 눌러 복사해 주세요!');
+      showToast(ok ? '복사 완료! 네이버·에어비앤비 후기창에 붙여 넣으세요 😊' : '글씨를 길게 눌러 복사해 주세요!');
     }
   });
 
