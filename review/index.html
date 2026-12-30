@@ -340,17 +340,8 @@
     </section>
 
     <section class="card">
-      <h2 class="card-title"><span class="step-num">4</span>짧은 한 줄 메모 & 사진 <span class="opt-tag">선택</span></h2>
+      <h2 class="card-title"><span class="step-num">4</span>짧은 한 줄 메모 <span class="opt-tag">선택</span></h2>
       <input type="text" id="shortNote" placeholder="예: 아이들이 노래방에서 신나게 놀고 아침까지 푹 잤어요">
-      <div class="photo-row" style="margin-top:10px;">
-        <label class="photo-add">
-          📷 올릴 사진 미리 보기
-          <input type="file" id="photoInput" accept="image/*" multiple>
-        </label>
-        <span id="photoCount" style="font-size:13px; color:var(--muted);"></span>
-      </div>
-      <div class="thumbs hidden" id="thumbs"></div>
-      <p class="photo-hint">사진은 휴대폰 안에서만 미리 보여지며 어디에도 저장되지 않아요. 아래 <strong>네이버 플레이스</strong> 화면에서 직접 첨부해 주세요!</p>
     </section>
 
     <section class="card">
@@ -515,9 +506,6 @@
   const makeBtn = document.getElementById('makeBtn');
   const rerollBtn = document.getElementById('rerollBtn');
   const copyBtn = document.getElementById('copyBtn');
-  const photoInput = document.getElementById('photoInput');
-  const thumbs = document.getElementById('thumbs');
-  const photoCount = document.getElementById('photoCount');
   const toast = document.getElementById('toast');
   let toastTimer = null;
 
@@ -798,44 +786,6 @@
       try { ok = document.execCommand('copy'); } catch (_) {}
       showToast(ok ? '복사 완료! 네이버·에어비앤비 후기창에 붙여 넣으세요 😊' : '글씨를 길게 눌러 복사해 주세요!');
     }
-  });
-
-  let photos = [];
-  function renderPhotos() {
-    thumbs.innerHTML = '';
-    if (!photos.length) {
-      thumbs.classList.add('hidden');
-      photoCount.textContent = '';
-      return;
-    }
-    thumbs.classList.remove('hidden');
-    photoCount.textContent = photos.length + '장 선택됨';
-    photos.forEach((p, idx) => {
-      const box = document.createElement('div');
-      box.className = 'thumb';
-      const img = document.createElement('img');
-      img.src = p.url;
-      img.alt = '선택한 사진';
-      const del = document.createElement('button');
-      del.type = 'button';
-      del.textContent = '×';
-      del.setAttribute('aria-label', '사진 빼기');
-      del.addEventListener('click', () => {
-        URL.revokeObjectURL(p.url);
-        photos.splice(idx, 1);
-        renderPhotos();
-      });
-      box.appendChild(img);
-      box.appendChild(del);
-      thumbs.appendChild(box);
-    });
-  }
-
-  photoInput.addEventListener('change', () => {
-    const files = Array.from(photoInput.files || []).slice(0, 8 - photos.length);
-    files.forEach(f => photos.push({ url: URL.createObjectURL(f) }));
-    photoInput.value = '';
-    renderPhotos();
   });
 
   // 첫 진입 시 바로 예시 초안 1개 생성해 빈 화면이 아니게
