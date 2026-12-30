@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별마루 주인장 찐단골 지도</title>
+<style>
+  :root {
+    --bg: #F6F5F2;
+    --card: #FFFFFF;
+    --text: #1B1B1D;
+    --muted: #5C5E66;
+    --line: #E5E3DD;
+    --accent: #03A94D;
+    --accent-press: #028A3F;
+    --accent-soft: #E9F7EF;
+    --tel-bg: #1B1B1D;
+    --tel-text: #FFFFFF;
+    --chip-bg: #ECEAE4;
+    --chip-text: #3A3C42;
+    --warn-bg: #FFF7E6;
+    --warn-text: #7A4F01;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121214;
+      --card: #1C1C1F;
+      --text: #F2F2F5;
+      --muted: #A1A3AD;
+      --line: #2C2C32;
+      --accent: #18C262;
+      --accent-press: #14A854;
+      --accent-soft: #142B1E;
+      --tel-bg: #F2F2F5;
+      --tel-text: #121214;
+      --chip-bg: #2A2A30;
+      --chip-text: #D7D8DF;
+      --warn-bg: #2B2414;
+      --warn-text: #F3CB72;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 18px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  header {
+    padding: 6px 2px 14px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 14px 0 16px;
+    background: var(--chip-bg);
+    padding: 4px;
+    border-radius: 13px;
+  }
+  .tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    min-height: 44px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.08s ease;
+  }
+  .tab.active {
+    background: var(--card);
+    color: var(--text);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+  .tab:active { transform: scale(0.98); }
+  .section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 18px 2px 10px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .name {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .cat {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .cat-chinese { background: #FFF1E6; color: #C2410C; border: 1px solid #FDBA74; }
+  .cat-pizza   { background: #FFE4E6; color: #BE123C; border: 1px solid #FDA4AF; }
+  .cat-chicken { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+  .cat-korean  { background: #E0E7FF; color: #3730A3; border: 1px solid #A5B4FC; }
+  .cat-spicy   { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+  .cat-cafe    { background: #CCFBF1; color: #115E59; border: 1px solid #5EEAD4; }
+  .cat-meat    { background: #FCE7F3; color: #9D174D; border: 1px solid #F9A8D4; }
+  @media (prefers-color-scheme: dark) {
+    .cat-chinese { background: #3B2012; color: #FDBA74; border-color: #9A3412; }
+    .cat-pizza   { background: #3B141D; color: #FDA4AF; border-color: #9F1239; }
+    .cat-chicken { background: #382B0E; color: #FDE68A; border-color: #92400E; }
+    .cat-korean  { background: #1E2144; color: #C7D2FE; border-color: #4338CA; }
+    .cat-spicy   { background: #3A1515; color: #FCA5A5; border-color: #991B1B; }
+    .cat-cafe    { background: #123331; color: #99F6E4; border-color: #0F766E; }
+    .cat-meat    { background: #3B1429; color: #F9A8D4; border-color: #9D174D; }
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .meta-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .meta-label {
+    flex-shrink: 0;
+    min-width: 36px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 46px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform 0.08s ease, opacity 0.15s ease;
+  }
+  .btn:active { transform: scale(0.98); opacity: 0.9; }
+  .btn-map {
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+  .btn-tel {
+    background: var(--tel-bg);
+    color: var(--tel-text);
+  }
+  .empty {
+    background: var(--card);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  .note {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🏡 별마루 주인장 찐단골 지도</h1>
+      <p class="subtitle">별마루에서 시켜 먹기 좋은 배달집과 주인장 추천 맛집·카페입니다. 버튼을 누르면 <strong>네이버 플레이스</strong>로 바로 연결돼요.</p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-filter="delivery">배달 (3)</button>
+      <button type="button" class="tab" data-filter="restaurant">찐단골 맛집 (4)</button>
+      <button type="button" class="tab" data-filter="cafe">카페 (2)</button>
+    </div>
+
+    <section id="sec-delivery">
+      <div class="section-title">
+        <span>🛵 배달 가능 업체</span>
+        <span class="count">3곳</span>
+      </div>
+      <div class="list">
+        <article class="card">
+          <div class="card-top">
+            <h2 class="name">천마성</h2>
+            <span class="cat cat-chinese">중식당</span>
+          </div>
+          <div class="meta">
+            <div class="meta-row"><span class="meta-label">주소</span><span>경기 남양주시 수동면 남가로 1673</span></div>
+            <div class="meta-row"><span class="meta-label">영업</span><span>오전 10:00 오픈 (마감 시간 확인 권장)</span></div>
+            <div class="meta-row"><span class="meta-label">메뉴</span><span><strong>짜장면(6,000원)</strong></span></div>
+            <div class="meta-row"><span class="meta-label">전화</span><span>0507-1368-8412</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">배달</span>
+            <span class="tag">포장</span>
+            <span class="tag">단체 이용 가능</span>
+            <span class="tag">유아의자</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-map" href="https://m.place.naver.com/place/1189294710/home">네이버 플레이스</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h2 class="name">피자알볼로 수동점</h2>
+            <span class="cat cat-pizza">피자</span>
+          </div>
+          <div class="meta">
+            <div class="meta-row"><span class="meta-label">주소</span><span>경기 남양주시 수동면 비룡로 822</span></div>
+            <div class="meta-row"><span class="meta-label">영업</span><span>20:30 영업 종료 (오픈 시간 확인 권장)</span></div>
+            <div class="meta-row"><span class="meta-label">메뉴</span><span><strong>쉬림프&amp;핫치킨피자(28,000원) · 단호박피자(23,000원) · 콤비네이션피자(22,000원)</strong></span></div>
+            <div class="meta-row"><span class="meta-label">전화</span><span>031-559-1919</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">배달</span>
+            <span class="tag">포장</span>
+            <span class="tag">예약</span>
+            <span class="tag">간편결제</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-map" href="https://m.place.naver.com/place/21772677/home">네이버 플레이스</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h2 class="name">네네치킨 수동점</h2>
+            <span class="cat cat-chicken">치킨·닭강정</span>
+          </div>
+          <div class="meta">
+            <div class="meta-row"><span class="meta-label">주소</span><span>경기 남양주시 수동면 비룡로 788</span></div>
+            <div class="meta-row"><span class="meta-label">영업</span><span>22:30 라스트오더 (오픈 시간 확인 권장)</span></div>
+            <div class="meta-row"><span class="meta-label">메뉴</span><span><strong>양념반+후라이반(25,000원) · 순살파닭(28,000원) · 다리 후라이드(27,000원)</strong></span></div>
+            <div class="meta-row"><span class="meta-label">전화</span><span>031-511-2230</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">배달</span>
+            <span class="tag">포장</span>
+            <span class="tag">주차</span>
+            <span class="tag">단체 이용 가능</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-map" href="https://m.place.naver.com/place/17870833/home">네이버 플레이스</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sec-restaurant" class="hidden">
+      <div class="section-title">
+        <span>🍽️ 주인장 찐단골 맛집</span>
+        <span class="count">4곳</span>
+      </div>
+      <div class="list">
+        <article class="card">
+          <div class="card-top">
+            <h2 class="name">507세컨즈</h2>
+            <span class="cat cat-korean">한식</span>
+          </div>
+          <div class="meta">
+            <div class="meta-row"><span class="meta-label">주소</span><span>경기 남양주시 화도읍 북한강로 1408 1층</span></div>
+            <div class="meta-row"><span class="meta-label">영업</span><span>21:00 영업 종료 (오픈 시간 확인 권장)</span></div>
+            <div class="meta-row"><span class="meta-label">메뉴</span><span><strong>모밥 정식(15,000원) · 507 대구탕(19,000원) · 임연수 구이(20,000원)</strong></span></div>
+            <div class="meta-row"><span class="meta-label">전화</span><span>0507-1386-9399</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">★3.96 · 리뷰 1,412</span>
+            <span class="tag">정갈한 반찬</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-map" href="https://m.place.naver.com/place/1282652923/home">네이버 플레이스</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h2 class="name">대청마루</h2>
+            <span class="cat cat-korean">한식</span>
+          </div>
+          <div class="meta">
+            <div class="meta-row"><span class="meta-label">주소</span><span>경기 남양주시 화도읍 북한강로 1697</span></div>
+            <div class="meta-row"><span class="meta-label">영업</span><span>20:10 영업 종료 (오픈 시간 확인 권장)</span></div>
+            <div class="meta-row"><span class="meta-label">메뉴</span><span><strong>보리밥 정식(14,000원) · 두부전골 정식(2인 30,000원) · 감자전(14,000원)</strong></span></div>
+            <div class="meta-row"><span class="meta-label">전화</span><span>0507-1488-0775</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">★4.45 · 리뷰 3,340</span>
+            <span class="tag">주차</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-map" href="https://m.place.naver.com/place/17866239/home">네이버 플레이스</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h2 class="name">돗가비 불쭈꾸미 금남점</h2>
+            <span class="cat cat-spicy">한식·쭈꾸미</span>
+          </div>
+          <div class="meta">
+            <div class="meta-row"><span class="meta-label">주소</span><span>경기 남양주시 화도읍 북한강로 1402</span></div>
+            <div class="meta-row"><span class="meta-label">영업</span><span>20:00 라스트오더 (오픈 시간 확인 권장)</span></div>
+            <div class="meta-row"><span class="meta-label">메뉴</span><span><strong>불쭈꾸미덮밥(14,000원) · 불쭈차돌덮밥(16,000원) · 들깨수제비(10,000원)</strong></span></div>
+            <div class="meta-row"><span class="meta-label">전화</span><span>0507-1396-7181</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">10인룸 예약</span>
+            <span class="tag">단체 이용 가능</span>
+            <span class="tag">포장</span>
+            <span class="tag">유아의자</span>
+            <span class="tag">주차</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-map" href="https://m.place.naver.com/place/1955506647/home">네이버 플레이스</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h2 class="name">삼봉식당</h2>
+            <span class="cat cat-meat">육류·고기</span>
+          </div>
+          <div class="meta">
+            <div class="meta-row"><span class="meta-label">주소</span><span>경기 남양주시 조안면 북한강로 863 1층</span></div>
+            <div class="meta-row"><span class="meta-label">영업</span><span>22:00 영업 종료 (오픈 시간 확인 권장)</span></div>
+            <div class="meta-row"><span class="meta-label">메뉴</span><span><strong>수제 양념 돼지갈비(21,000원) · 특등급 생삼겹살(18,000원) · 갈비탕(14,000원)</strong></span></div>
+            <div class="meta-row"><span class="meta-label">전화</span><span>0507-1399-6682</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">리뷰 1,700</span>
+            <span class="tag">수제 돼지갈비</span>
+            <span class="tag">단체 이용 가능</span>
+            <span class="tag">예약</span>
+            <span class="tag">주차</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-map" href="https://m.place.naver.com/place/1431350746/home">네이버 플레이스</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sec-cafe" class="hidden">
+      <div class="section-title">
+        <span>☕ 추천 카페</span>
+        <span class="count">2곳</span>
+      </div>
+      <div class="list">
+        <article class="card">
+          <div class="card-top">
+            <h2 class="name">테이블스라운지 북한강점</h2>
+            <span class="cat cat-cafe">카페</span>
+          </div>
+          <div class="meta">
+            <div class="meta-row"><span class="meta-label">주소</span><span>경기 남양주시 화도읍 북한강로 1694</span></div>
+            <div class="meta-row"><span class="meta-label">영업</span><span>21:30 영업 종료 (오픈 시간 확인 권장)</span></div>
+            <div class="meta-row"><span class="meta-label">메뉴</span><span><strong>테이블스플레터(45,000원) · 브런치라운지피자(29,000원) · 소금빵 라인업</strong></span></div>
+            <div class="meta-row"><span class="meta-label">전화</span><span>0507-1372-8188</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">단체 이용 가능</span>
+            <span class="tag">포장</span>
+            <span class="tag">무선 인터넷</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-map" href="https://m.place.naver.com/place/2099449773/home">네이버 플레이스</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h2 class="name">카페 대너리스</h2>
+            <span class="cat cat-cafe">카페</span>
+          </div>
+          <div class="meta">
+            <div class="meta-row"><span class="meta-label">주소</span><span>경기 남양주시 조안면 북한강로 914</span></div>
+            <div class="meta-row"><span class="meta-label">영업</span><span>21:20 라스트오더 (오픈 시간 확인 권장)</span></div>
+            <div class="meta-row"><span class="meta-label">메뉴</span><span><strong>아메리카노(8,000원) · 피넛크림라떼(9,500원) · 로투스라떼(9,500원)</strong></span></div>
+            <div class="meta-row"><span class="meta-label">전화</span><span>0507-1419-9704</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">★4.54 · 리뷰 2.2만</span>
+            <span class="tag">주차·발렛</span>
+            <span class="tag">단체 이용 가능</span>
+            <span class="tag">포장</span>
+            <span class="tag">애견 동반 불가</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-map" href="https://m.place.naver.com/place/37174820/home">네이버 플레이스</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="note">
+      영업시간·배달 가능 여부는 매장 사정 및 기상 상황에 따라 달라질 수 있습니다. 주문 전 네이버지도 또는 전화로 확인해 주세요.
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const secDelivery = document.getElementById('sec-delivery');
+    const secRestaurant = document.getElementById('sec-restaurant');
+    const secCafe = document.getElementById('sec-cafe');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const f = tab.dataset.filter;
+        secDelivery.classList.toggle('hidden', f !== 'delivery');
+        secRestaurant.classList.toggle('hidden', f !== 'restaurant');
+        secCafe.classList.toggle('hidden', f !== 'cafe');
+      });
+    });
+  </script>
+</body>
+</html>
